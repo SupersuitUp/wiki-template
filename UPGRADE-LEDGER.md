@@ -156,3 +156,15 @@ selector, because two places declaring one colour is how this happened.
   `[data-theme='dark'] .markdown h1 + p …` block from the instance's `src/css/custom.css`: it is
   dead code either way, and leaving it is what makes the next selector change silent again. A
   wiki that wants its own definition-line colour sets `--wiki-text-lede` in its dark token block.
+
+### → v2.0.2 (agent worktrees inside the repo are ignored)
+
+Agents make worktrees inside the repo: Claude Code's `EnterWorktree` puts them in
+`.claude/worktrees/<name>`, and so does freedom-dev's skill-page remedy for getfreedom-wiki.
+Nothing ignored that folder, so every one of them showed as untracked in the shared checkout,
+and a `git add -A` there would have committed each one to main as an embedded repository. On
+2026-09-28 six wikis and the preset package held between two and five apiece.
+
+- **Detector:** `git check-ignore -q .claude/worktrees/x` exits 1.
+- **Remedy:** append `.claude/worktrees/` to `.gitignore`, with the comment the template now
+  carries above it. Nothing to rebuild or deploy.
