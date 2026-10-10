@@ -183,5 +183,6 @@ echo "Removed the sample concept and its glossary row."
 # A wiki BECOMES shared later, when a second session starts writing it. Adding the marker then
 # is one file; inheriting it on day one costs every author a refusal they have to learn to
 # bypass, which teaches them to bypass the gate everywhere.
-rm -f .freedom-worktree.json
-echo "Removed the template's worktree marker: this repo is yours, not a shared checkout."
+# The removal is COMMITTED, not just deleted: Freedom's gate reads the marker from HEAD when the
+# file is missing (freedom-dev#546). scripts/drop-worktree-marker.sh says why.
+bash "$(dirname "$0")/drop-worktree-marker.sh"
