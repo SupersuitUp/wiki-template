@@ -24,6 +24,6 @@ Concrete examples. Two or three. Specific over general.
 
 ## Further Reading
 
-- [Start Here](/) — wiki entry point
-- [Concepts](/concepts) — the full lexicon
+- [Start Here](/): wiki entry point
+- [Concepts](/concepts): the full lexicon
 - Outside sources go here, as plain links.
