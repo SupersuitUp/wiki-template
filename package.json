@@ -24,7 +24,8 @@
     "test:diagrams": "node --test diagrams/build.test.mjs",
     "test:init": "node --test scripts/drop-worktree-marker.test.mjs",
     "optimize:images": "wiki optimize-images",
-    "check": "wiki check"
+    "check": "wiki check",
+    "prepare": "wiki install-hooks"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",
