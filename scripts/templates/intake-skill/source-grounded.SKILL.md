@@ -15,7 +15,7 @@ The personalized intake skill for **{{TITLE}}** ({{URL}}). Hosted at `static/ski
 
 ## The first law: the citation contract
 
-Every claim traces to a source. Name the source in the sentence, blockquote quotes with a tight locator, end every page with a `**Sources:**` line, and keep the root `SOURCES.md` bibliography current. Match the fidelity of the pages already here, and respect this wiki's posture (heavy verbatim quoting is defensible only while the wiki is noindex and bot-blocked).
+Every claim traces to a source. Name the source in the sentence, blockquote quotes with a tight locator, end every page with a `**Sources:**` line, and keep the root `SOURCES.md` bibliography current (generating this skill created it; one row per source). Match the fidelity of the pages already here, and respect this wiki's posture (heavy verbatim quoting is defensible only while the wiki is noindex and bot-blocked).
 
 ## The second law: a page without a graphic is not finished
 
@@ -32,7 +32,7 @@ This wiki grows source by source. Run the canonical source-grounded engine again
 
 **https://www.truthmanagement.wiki/skills/add-source-to-source-bootstrapped-wiki/SKILL.md**
 
-It normalizes the raw source into gitignored `sources-raw/`, extracts a structural map into `.ingest/`, writes the faithful `docs/sources/<slug>.md`, merges into the existing canon (enrich the pages that already exist, add only genuinely-new ones), harvests glossary terms, appends the `SOURCES.md` row, wires the sidebar, and builds. Honor this wiki's own `docs/how-to-update.md` for house style and posture.
+It normalizes the raw source into gitignored `sources-raw/`, extracts a structural map into `.ingest/`, writes the faithful `docs/sources/<slug>.md`, merges into the existing canon (enrich the pages that already exist, add only genuinely-new ones), harvests glossary terms, appends the `SOURCES.md` row, wires the sidebar, and builds. Honor this wiki's own `docs/reference/voice-rules.md` for house style, and the posture above.
 
 ## When NOT to use
 

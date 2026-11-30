@@ -39,6 +39,17 @@ const dir = path.join(ROOT, 'static', 'skills', name);
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'SKILL.md'), out);
 
+// The source-grounded skill's citation contract keeps a root SOURCES.md bibliography, and the
+// intake engine appends a row per source; a fresh wiki had none, so the contract pointed at
+// nothing (wiki-template#1). Start one, never over an existing bibliography.
+if (mode === 'source-grounded') {
+  const sources = path.join(ROOT, 'SOURCES.md');
+  if (!fs.existsSync(sources)) {
+    fs.writeFileSync(sources, `# Sources\n\nEvery source ${cfg.title || 'this wiki'} draws on, one row per source. The intake skill appends a row each time it folds a source in, and every page's **Sources:** line names rows here.\n\n| Source | Author | Year | Page | Added |\n|---|---|---|---|---|\n`);
+    console.log('Wrote SOURCES.md  (the bibliography the intake skill keeps current)');
+  }
+}
+
 const hostedUrl = `${url}/skills/${name}/SKILL.md`;
 console.log('');
 console.log(`Wrote static/skills/${name}/SKILL.md  (intake_mode: ${mode})`);

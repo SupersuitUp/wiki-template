@@ -168,3 +168,18 @@ and a `git add -A` there would have committed each one to main as an embedded re
 - **Detector:** `git check-ignore -q .claude/worktrees/x` exits 1.
 - **Remedy:** append `.claude/worktrees/` to `.gitignore`, with the comment the template now
   carries above it. Nothing to rebuild or deploy.
+
+### → v2.0.3 (the source-grounded intake skill names only files a wiki has)
+
+The source-grounded intake skill told agents to keep the root `SOURCES.md` bibliography current
+and to honor `docs/how-to-update.md` for house style. A fresh wiki had neither, so the citation
+contract rested on a bibliography nobody had made (wiki-template#1). `init-intake-skill.sh` now
+writes a starter `SOURCES.md` in source-grounded mode (never over an existing one), and the skill
+points at `docs/reference/voice-rules.md` for house style. `scripts/init-intake-skill.test.mjs`
+generates both skills and fails on any path either one names that a fresh wiki does not have.
+
+- **Detector:** `static/skills/*-intake/SKILL.md` names `docs/how-to-update.md`, or names
+  `SOURCES.md` while the wiki root has none.
+- **Remedy:** copy `scripts/templates/intake-skill/source-grounded.SKILL.md` and
+  `scripts/init-intake-skill.sh` from the template, then run `bash scripts/init-intake-skill.sh`.
+  It regenerates the skill and starts `SOURCES.md` if it is missing. Nothing to rebuild.

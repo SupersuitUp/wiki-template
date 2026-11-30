@@ -22,7 +22,7 @@
     "icons": "wiki icons",
     "diagrams": "node diagrams/build.mjs",
     "test:diagrams": "node --test diagrams/build.test.mjs",
-    "test:init": "node --test scripts/drop-worktree-marker.test.mjs",
+    "test:init": "node --test scripts/drop-worktree-marker.test.mjs scripts/init-intake-skill.test.mjs",
     "optimize:images": "wiki optimize-images",
     "check": "wiki check",
     "prepare": "wiki install-hooks"
